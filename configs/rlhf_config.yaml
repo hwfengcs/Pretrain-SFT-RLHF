@@ -1,0 +1,57 @@
+# RLHF配置
+rlhf:
+  # 奖励模型训练配置
+  reward_model:
+    data_path: "data/processed/preference_data.json"
+    train_split: 0.8
+    val_split: 0.2
+    
+    epochs: 3
+    batch_size: 4
+    learning_rate: 0.00001
+    
+    output_dir: "checkpoints/reward_model"
+    run_name: "reward_model_training"
+    
+    # 奖励模型特定配置
+    num_labels: 1             # 回归任务，输出标量奖励
+    loss_type: "ranking"      # 排序损失
+  
+  # PPO训练配置
+  ppo:
+    # 数据配置
+    prompt_data_path: "data/processed/ppo_prompts.txt"
+    
+    # PPO超参数
+    learning_rate: 0.000001
+    batch_size: 4
+    mini_batch_size: 2
+    ppo_epochs: 4
+    
+    # PPO特定参数
+    clip_range: 0.2
+    clip_range_vf: 0.2
+    vf_coef: 0.1
+    ent_coef: 0.01
+    max_grad_norm: 0.5
+    
+    # 生成配置
+    max_new_tokens: 100  # 调整为100，为prompt预留空间
+    temperature: 0.7
+    top_p: 0.9
+    do_sample: true
+    
+    # KL散度控制
+    kl_coef: 0.05
+    target_kl: 0.1
+    
+    # 训练配置
+    total_episodes: 5
+    save_freq: 100
+    
+    output_dir: "checkpoints/ppo"
+    run_name: "ppo_training"
+    
+    # 日志配置
+    logging_dir: "logs/ppo"
+    logging_steps: 10

@@ -1,0 +1,40 @@
+{
+  "model_info": {
+    "vocab_size": 205,
+    "device": "cuda"
+  },
+  "evaluations": {
+    "perplexity": 3.53950572013855,
+    "generation_quality": {
+      "avg_length": 1.2,
+      "diversity_ratio": 1.0,
+      "sample_responses": [
+        "是",
+        "学习",
+        "为",
+        "我一",
+        ""
+      ]
+    },
+    "instruction_following": {
+      "avg_score": 0.0,
+      "sample_responses": [
+        {
+          "instruction": "请解释什么是学习？",
+          "response": "是学习",
+          "score": 0.0
+        },
+        {
+          "instruction": "如何保持健康？",
+          "response": "",
+          "score": 0.0
+        },
+        {
+          "instruction": "为什么读书很重要？",
+          "response": "为读书很",
+          "score": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+# 超快速Transformer模型配置 - 优化版本
+model:
+  # 模型架构参数 (大幅减少以加快训练)
+  vocab_size: 8000          # 词汇表大小
+  d_model: 64               # 模型维度 (从256减少到64)
+  n_heads: 2                # 注意力头数 (从8减少到2)
+  n_layers: 2               # Transformer层数 (从6减少到2)
+  d_ff: 256                 # 前馈网络维度 (从1024减少到256)
+  max_seq_len: 256          # 最大序列长度 (调整为256以支持更长的生成)
+  dropout: 0.1              # Dropout率
+  
+  # 位置编码
+  use_positional_encoding: true
+  
+  # 激活函数
+  activation: "gelu"
+
+# 训练配置
+training:
+  # 基础训练参数 (优化以加快训练)
+  batch_size: 2             # 批次大小 (从8减少到2)
+  learning_rate: 0.002      # 学习率 (从0.0001提高到0.002)
+  weight_decay: 0.01        # 权重衰减
+  warmup_steps: 50          # 预热步数 (从1000减少到50)
+  max_steps: 500            # 最大训练步数 (从50000减少到500)
+  
+  # 优化器
+  optimizer: "adamw"
+  beta1: 0.9
+  beta2: 0.999
+  eps: 0.00000001
+  
+  # 学习率调度
+  lr_scheduler: "cosine"
+  
+  # 梯度裁剪
+  max_grad_norm: 1.0
+  
+  # 保存和日志 (更频繁的日志以观察快速训练)
+  save_steps: 100           # 保存间隔 (从5000减少到100)
+  log_steps: 10             # 日志间隔 (从100减少到10)
+  eval_steps: 50            # 评估间隔 (从1000减少到50)
+
+# 数据配置
+data:
+  # Tokenizer配置
+  tokenizer_type: "bpe"     # 使用BPE tokenizer
+  vocab_size: 8000
+  
+  # 数据处理 (使用更短的序列)
+  max_length: 256           # 调整为256以匹配模型max_seq_len
+  padding: true
+  truncation: true
+
+# 设备配置
+device:
+  use_cuda: false           # 强制使用CPU
+  num_workers: 0            # 数据加载器工作进程数 (从2减少到0以避免多进程开销)

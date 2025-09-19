@@ -1,0 +1,38 @@
+# 监督微调(SFT)配置
+sft:
+  # 数据配置
+  data_path: "data/processed/sft_data.json"
+  train_split: 0.8
+  val_split: 0.2
+  
+  # 训练参数
+  epochs: 5
+  batch_size: 4             # SFT通常使用更小的批次
+  learning_rate: 0.00001    # 微调使用更小的学习率
+  warmup_ratio: 0.05
+  
+  # 任务配置
+  task_type: "instruction_following"
+  max_input_length: 256
+  max_output_length: 256
+  
+  # 输出配置
+  output_dir: "checkpoints/sft"
+  run_name: "sft_small_llm"
+  
+  # 评估配置
+  eval_strategy: "steps"
+  eval_steps: 500
+  
+  # 日志配置
+  logging_dir: "logs/sft"
+  logging_steps: 50
+  
+  # 保存配置
+  save_strategy: "steps"
+  save_steps: 1000
+  save_total_limit: 3
+  
+  # 特殊配置
+  gradient_accumulation_steps: 2  # 梯度累积
+  fp16: false                     # CPU不支持fp16

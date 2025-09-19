@@ -1,0 +1,32 @@
+# 预训练配置
+pretrain:
+  # 数据配置
+  data_path: "data/processed/pretrain_data.txt"
+  train_split: 0.9
+  val_split: 0.1
+  
+  # 训练参数
+  epochs: 10
+  batch_size: 8
+  learning_rate: 0.0005
+  warmup_ratio: 0.1
+  
+  # 语言建模任务
+  task_type: "causal_lm"    # 因果语言建模
+  
+  # 输出配置
+  output_dir: "checkpoints/pretrain"
+  run_name: "pretrain_small_llm"
+  
+  # 评估配置
+  eval_strategy: "steps"
+  eval_steps: 1000
+  
+  # 日志配置
+  logging_dir: "logs/pretrain"
+  logging_steps: 100
+  
+  # 保存配置
+  save_strategy: "steps"
+  save_steps: 2000
+  save_total_limit: 3
