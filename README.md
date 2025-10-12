@@ -65,7 +65,37 @@ cd llm
 pip install -r requirements.txt
 ```
 
-### 2. 生成训练数据
+### 2. 一键运行（推荐）
+
+使用 `main.py` 可以一键串行运行完整训练流程：
+
+```bash
+# 运行完整训练流程（数据生成 → 预训练 → SFT → 奖励模型 → PPO）
+python main.py
+
+# 训练完成后自动评估模型
+python main.py --eval
+
+# 跳过某些步骤
+python main.py --skip-pretrain      # 跳过预训练
+python main.py --skip-ppo           # 跳过PPO训练
+
+# 只生成数据，不进行训练
+python main.py --only-data
+```
+
+**特点：**
+- ✅ 自动检查依赖和创建目录
+- ✅ 按正确顺序执行所有训练步骤
+- ✅ 实时显示进度和耗时
+- ✅ 失败时提示是否继续
+- ✅ 训练完成后显示详细总结
+
+### 3. 手动分步运行
+
+如果需要更精细的控制，可以手动执行各个步骤：
+
+#### 步骤1: 生成训练数据
 
 ```bash
 # 生成所有训练阶段需要的模拟数据
@@ -78,9 +108,7 @@ python scripts/generate_data.py
 - `data/processed/preference_data.json` - 人类偏好数据
 - `data/processed/ppo_prompts.txt` - PPO训练提示
 
-### 3. 完整训练流程
-
-#### 步骤1: 预训练
+#### 步骤2: 预训练
 ```bash
 python scripts/run_pretrain.py
 ```
@@ -88,7 +116,7 @@ python scripts/run_pretrain.py
 - 学习基础的语言表示
 - 保存模型到 `checkpoints/pretrain/`
 
-#### 步骤2: 监督微调(SFT)
+#### 步骤3: 监督微调(SFT)
 ```bash
 python scripts/run_sft.py
 ```
@@ -96,7 +124,7 @@ python scripts/run_sft.py
 - 学习遵循人类指令
 - 保存模型到 `checkpoints/sft/`
 
-#### 步骤3: 奖励模型训练
+#### 步骤4: 奖励模型训练
 ```bash
 python scripts/run_reward_model.py
 ```
@@ -104,7 +132,7 @@ python scripts/run_reward_model.py
 - 学习人类偏好
 - 保存模型到 `checkpoints/reward_model/`
 
-#### 步骤4: PPO强化学习
+#### 步骤5: PPO强化学习
 ```bash
 python scripts/run_ppo.py
 ```
@@ -231,9 +259,42 @@ set max_new_tokens 150
 3. **模型能力**: 小型模型的能力有限，主要用于学习和理解
 4. **训练顺序**: 必须按照预训练→SFT→奖励模型→PPO的顺序进行
 
+## 📦 项目文件说明
+
+### 核心文件
+- `main.py` - 一键运行完整训练流程的主入口
+- `CLAUDE.md` - 为Claude Code提供的项目指南
+- `requirements.txt` - Python依赖包列表
+- `.gitignore` - Git版本控制忽略规则
+
+### 目录说明
+- `src/` - 源代码（模型、数据、训练、评估）
+- `configs/` - YAML配置文件
+- `scripts/` - 独立运行脚本
+- `data/` - 训练数据（被gitignore，需要自行生成）
+- `checkpoints/` - 模型检查点（被gitignore，训练时生成）
+- `logs/` - 训练日志（被gitignore，训练时生成）
+
+### 版本控制
+项目使用Git进行版本控制，以下文件/目录已被忽略（不会提交到仓库）：
+- 训练生成的文件：`checkpoints/`, `logs/`, `data/processed/`
+- Python缓存：`__pycache__/`, `*.pyc`
+- 模型文件：`*.pt`, `*.pth`
+- IDE配置：`.vscode/`, `.idea/`
+- Claude Code相关：`.claude/`
+
+首次克隆项目后，需要运行 `python main.py --only-data` 生成训练数据。
+
 ## 🤝 贡献
 
 欢迎提交Issue和Pull Request来改进这个项目！
+
+贡献指南：
+1. Fork本项目
+2. 创建您的特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交您的更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 开启一个Pull Request
 
 ## 📄 许可证
 
@@ -242,4 +303,3 @@ MIT License
 ## 🙏 致谢
 
 本项目参考了多个开源项目和研究论文，感谢开源社区的贡献！
-本项目使用Augment Code开发，感谢！
